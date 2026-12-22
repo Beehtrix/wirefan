@@ -118,7 +118,7 @@ func TestDrainNonReadingPeersHonorsCtx(t *testing.T) {
 	rl := ratelimit.New(100, 200, time.Hour)
 	t.Cleanup(rl.Close)
 	h := hub.New()
-	srv := httptest.NewServer(NewUpgradeHandler(UpgradeDeps{
+	srv := httptest.NewUnstartedServer(NewUpgradeHandler(UpgradeDeps{
 		Store:          s,
 		AllowedOrigins: []string{"*"},
 		Registry:       registry.NewSyncMap(),
@@ -128,6 +128,10 @@ func TestDrainNonReadingPeersHonorsCtx(t *testing.T) {
 		Policy:         conn.PolicyDisconnect{},
 		Hub:            h,
 	}))
+	// As server.New does. Without it a force close can only cancel the conn,
+	// and one caught mid-handshake then stays tracked for the full 5 s.
+	srv.Config.ConnContext = conn.WithNetConn
+	srv.Start()
 	defer srv.Close()
 	wsURL := strings.Replace(srv.URL, "http", "ws", 1) + "/v1/connect?key=" + k.ID
 

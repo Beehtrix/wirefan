@@ -73,3 +73,35 @@ jobs:
         run: |
           npm run vendor:web
           git diff --exit-code -- ../../web/wirefan-client.js
+
+  check-script:
+    # What Claude runs before it may stop (.claude/hooks/on-stop.sh), on a clean
+    # machine. It repeats the quick parts of the jobs above on purpose, so the
+    # script can't break or fall behind them unnoticed.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+          # A cache of its own, so that it keeps the linter check.sh builds.
+          cache-dependency-path: |
+            go.mod
+            scripts/check.sh
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: clients/js/package-lock.json
+      - run: bash scripts/check.sh
+
+  check:
+    # The job the branch rules require. A skipped job counts as passed, so this
+    # one always runs, and it fails unless every job above passed.
+    needs: [build, vuln, client-js, check-script]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - run: for result in $RESULTS; do test "$result" = success || exit 1; done
+        env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}

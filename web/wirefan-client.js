@@ -805,7 +805,7 @@ async function _WirefanClient_resubscribe(channel, rec, epoch, retries) {
                 : new ConnectionClosedError("connection dropped while authorizing"));
         }, __classPrivateFieldGet(this, _WirefanClient_authorizeTimeoutMs, "f"));
         // The async wrapper turns a synchronous throw into a rejection.
-        (async () => __classPrivateFieldGet(this, _WirefanClient_authorize, "f")(ctx))()
+        (async () => __classPrivateFieldGet(this, _WirefanClient_authorize, "f").call(this, ctx))()
             .then(resolve, reject)
             .finally(() => clearTimeout(timer));
     });

@@ -76,6 +76,7 @@ wirefan/
 │                       the README diagrams), profiles/ (pprof text), superpowers/ (original spec + plan)
 ├── results/            Raw benchmark output and pprof captures behind docs/BENCHMARKS.md
 ├── scripts/bench.sh    Benchmark driver (used by `make bench`)
+├── scripts/check.sh    The checks a change has to pass, minus the slow ones CI adds
 ├── .github/workflows/  ci.yml (Go build/test/lint, govulncheck, JS client), release.yml (tag -> binaries)
 └── Makefile            build / test / test-race / lint / clean / loadtest / bench-image / bench / release-local / docs-sync
 ```

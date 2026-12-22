@@ -31,6 +31,9 @@ npm ci
 npm test
 ```
 
+`bash scripts/check.sh` runs all of these in one go, apart from one 65-second
+test. CI runs it on every pull request, next to the full suite.
+
 `make build`, `make test-race`, `make lint` and `make bench` wrap the same
 commands. `make bench` needs Docker and bash; see
 [`docs/BENCHMARKS.md`](docs/BENCHMARKS.md).

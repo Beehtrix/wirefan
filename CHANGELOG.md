@@ -11,6 +11,9 @@ exactly what that covers.
 
 ### Security
 
+- Go toolchain 1.26.12, which fixes five standard-library vulnerabilities
+  that govulncheck reports in 1.26.11 (net/http GO-2026-7051 and others,
+  plus mime/multipart).
 - `--allowed-origins` now refuses every entry that matches all origins unless
   `--dev` is set, not only the literal `*`. `**`, `https://*`, `http://*`,
   `ws://*`, `wss://*` and similar patterns make the server exit at startup

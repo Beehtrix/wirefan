@@ -1,0 +1,19 @@
+# The files that decide what passes.
+/.github/                       @EthanY33
+/.claude/                       @EthanY33
+/scripts/check.sh               @EthanY33
+*_test.go                       @EthanY33
+/go.mod                         @EthanY33
+/clients/js/test/               @EthanY33
+/clients/js/package.json        @EthanY33
+/clients/js/tsconfig.json       @EthanY33
+/clients/js/vitest.config.ts    @EthanY33
+/REVIEW.md                      @EthanY33
+
+# Risky paths: who gets in, what they may read, the key database, and scripts
+# that run as root on the server.
+/internal/auth/                 @EthanY33
+/internal/conn/handler.go       @EthanY33
+/internal/server/               @EthanY33
+/internal/store/                @EthanY33
+/deploy/                        @EthanY33

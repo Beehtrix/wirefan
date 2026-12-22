@@ -55,5 +55,9 @@ docs/profiles/*.png
 # Serena MCP per-project metadata
 .serena/
 
-# Agent worktrees and session scratch
-.claude/
+# Agent worktrees and session scratch, at any depth. The hook, its settings and
+# the skills are part of the repo.
+**/.claude/*
+!/.claude/settings.json
+!/.claude/hooks/
+!/.claude/skills/

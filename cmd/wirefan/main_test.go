@@ -157,9 +157,16 @@ func freeAddr(t *testing.T) string {
 	return addr
 }
 
+// diskWait bounds each wait that includes SQLite syncing to disk: creating the
+// database on boot and closing it on shutdown. Both take milliseconds on an
+// idle disk, but creating it took 12 s on one that was busy with other builds,
+// so a shorter limit fails a server that is only slow. It is here to catch a
+// hang, not to measure speed.
+const diskWait = 30 * time.Second
+
 func waitHealthy(t *testing.T, addr string) {
 	t.Helper()
-	deadline := time.Now().Add(5 * time.Second)
+	deadline := time.Now().Add(diskWait)
 	for time.Now().Before(deadline) {
 		resp, err := http.Get("http://" + addr + "/v1/health")
 		if err == nil {
@@ -230,7 +237,7 @@ func TestSQLiteKeyPersistsAcrossRestart(t *testing.T) {
 	cancel1()
 	select {
 	case <-done1:
-	case <-time.After(5 * time.Second):
+	case <-time.After(diskWait):
 		t.Fatal("first server did not shut down")
 	}
 
@@ -252,7 +259,7 @@ func TestSQLiteKeyPersistsAcrossRestart(t *testing.T) {
 	cancel2()
 	select {
 	case <-done2:
-	case <-time.After(5 * time.Second):
+	case <-time.After(diskWait):
 		t.Fatal("second server did not shut down")
 	}
 }
